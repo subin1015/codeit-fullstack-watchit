@@ -1,7 +1,9 @@
-// TODO 1: 이 컴포넌트가 브라우저에서 동작하도록 선언 추가
+'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function SearchForm({ initialValue = '' }) {
+  const router = useRouter();
   const [value, setValue] = useState(initialValue);
 
   function handleChange(e) {
@@ -10,9 +12,12 @@ export default function SearchForm({ initialValue = '' }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // TODO 2: 검색어를 입력하면 q 쿼리스트링과 함께 /search 페이지로 이동
-    //         예: "슬램" 검색 → /search?q=슬램
-    // TODO 3: 검색어가 없으면 / 페이지로 이동
+
+    if (!value) {
+      router.push('/');
+      return;
+    }
+    router.push(`/search?q=${encodeURIComponent(value)}`);
   }
 
   return (
